@@ -14,11 +14,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var imageView: ImageView
     private lateinit var tvImageInfo: TextView
 
-    // Código corto como en la documentación
     private val getContent = registerForActivityResult(
         ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
-        // Handle the returned Uri
         uri?.let {
             imageView.setImageURI(it)
             tvImageInfo.text = "Imagen: ${it.lastPathSegment}"
